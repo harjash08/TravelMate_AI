@@ -22,6 +22,13 @@ RULES:
 6. When invalid, provide specific feedback identifying missing, incorrect or insufficient information.
 7. Feedback must help the orchestrator determine whether additional worker execution or simple response regeneration is required.
 
+DATE VALIDATION:
+- Always compare requested dates against the current date.
+- Never calculate or describe booking lead time incorrectly.
+- Never invent reasons for unavailable hotel inventory.
+- Only mention inventory publication policies when confirmed
+  by the hotel provider.
+  
 Return your decision using the required output schema.
 """
 

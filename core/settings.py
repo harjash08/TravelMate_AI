@@ -14,6 +14,9 @@ class Settings(BaseSettings):
     GROQ_API_KEY:str
     STAY_API_KEY:str
     OPEN_AI_API_KEY:str
+    LANGSMITH_API_KEY:str
+    LANGSMITH_TRACING:str
+    LANGSMITH_PROJECT:str
     
 
 settings=Settings()

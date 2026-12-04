@@ -63,31 +63,107 @@
 # Description: List available 1Stay hotel booking tools. An optional keyword filters by search, book, cancel, or details; absence of a keyword returns all tools.
 
 
-from core.settings import settings
-import asyncio
-from langchain_mcp_adapters.client import MultiServerMCPClient
-client = MultiServerMCPClient({
+# from core.settings import settings
+# import asyncio
+# from langchain_mcp_adapters.client import MultiServerMCPClient
+# # client = MultiServerMCPClient({
 
-        "fareeagle": {
-            "transport": "http",
-            "url": "https://www.fareeagle.com/mcp",
-        }}
-)
+# #         "fareeagle": {
+# #             "transport": "http",
+# #             "url": "https://www.fareeagle.com/mcp",
+# #         }}
+# # )
+# import asyncio
+# from langchain_mcp_adapters.client import MultiServerMCPClient
+
+# async def main():
+
+#     client = MultiServerMCPClient(
+#         {
+#             "iquota": {
+#                 "transport": "http",
+#                 "url": "https://iquota.io/mcp"
+#             }
+#         }
+#     )
+#     tools = await client.get_tools()
+
+#     search_tool = next(
+#         t for t in tools if t.name == "book_hotel"
+#     )
+
+#     print("TOOL SCHEMA:")
+#     print(search_tool.args_schema)
+
+#     print("\nRAW TOOL RESPONSE:")
+
+#     result = await search_tool.ainvoke({
+#     "book rotel hyatt ahmedabad for 1 on 1-2 dec 2026"
+# })
+
+#     print(result)
+
+# asyncio.run(main())
+
+import asyncio
+import os
+
+from dotenv import load_dotenv
+from langchain_mcp_adapters.client import MultiServerMCPClient
+
+load_dotenv()
+
+STAY_API_KEY = os.getenv("STAY_API_KEY")
+
+if not STAY_API_KEY:
+    raise ValueError("STAY_API_KEY not found in environment")
+
+print("API KEY PREFIX:", STAY_API_KEY)
 
 
 async def main():
+
+    client = MultiServerMCPClient({
+    
+            "fareeagle": {
+                "transport": "http",
+                "url": "https://www.fareeagle.com/mcp",
+            }
+    
+        })
+
+    # Get available tools
     tools = await client.get_tools()
 
+    print("\n========== AVAILABLE TOOLS ==========")
+
     for tool in tools:
-        print("Tool Name:", tool.name)
+        print(f"\nTool: {tool.name}")
         print("Description:", tool.description)
-        print("-" * 50)
+        print("Arguments:", tool.args)
+
+    
+
 
 
 if __name__ == "__main__":
     asyncio.run(main())
 
+# iquota_client = MultiServerMCPClient(
+#     {
+#         "iquota": {
+#             "transport": "http",
+#             "url": "https://iquota.io/mcp"
+#         }
+#     }
+# )
 
+
+# async def get_iquota_tools():
+
+#     tools = await iquota_client.get_tools()
+
+#     return tools
 
 
 
@@ -143,3 +219,8 @@ if __name__ == "__main__":
 # 3. **Indicate sightseeing preferences** – types of activities or specific places you’d like to visit.
 
 # I’m ready to continue once you let me know how you’d like to proceed.
+
+# Tool Correctness
+# Argument Correctness
+# Task Completion
+# Step Efficiency

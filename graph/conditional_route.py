@@ -7,6 +7,7 @@ logger = get_logger(__name__)
 
 @track_execution
 def dispatch_workers(state: TravelState):
+
     logger.info("Dispatch Worker execution started")
 
     selected_agents = state.get("selected_agents", [])
@@ -15,19 +16,19 @@ def dispatch_workers(state: TravelState):
     if not selected_agents:
         return "generator"
 
-    recent_messages = state.get("messages", [])[-4:]
+    resolved_query = state.get("resolved_query", state["query"])
+    conversation_context = state.get("context", {})
 
-    conversation_context = "\n".join(
-        f"{message.type}: {message.content}"
-        for message in recent_messages
-    )
+    logger.info("Resolved query: %s", resolved_query)
+    logger.info("Conversation context: %s", conversation_context)
+
     # Dispatch selected workers in parallel
     return [
         Send(
             "agent_executor",
             {
                 "agent_name": agent,
-                "query": state["query"],
+                "query": resolved_query,
                 "conversation_context": conversation_context
             }
         )

@@ -91,6 +91,39 @@ class TravelState(TypedDict):
     should_store: NotRequired[Literal["YES", "NO"]]
     extracted_text: NotRequired[str]
 
+    resolved_query: str
+    intent: str
+    context: dict
+
+from pydantic import BaseModel, Field
+from typing import Optional, Any
+
+
+class ConversationResolution(BaseModel):
+
+    resolved_query: str = Field(
+        description="A complete, understandable version of the user's latest request, resolving references using relevant conversation history."
+    )
+
+    intent: str = Field(
+        description="The user's current intent, such as hotel_search, hotel_booking, transport_search, sightseeing, itinerary_planning or cancellation."
+    )
+
+    context: dict[str, Any] = Field(
+        default_factory=dict,
+        description="""
+        Relevant context from the current conversation required to fulfil
+        the latest request.
+
+        This can include destination, dates, number of travellers,
+        hotel preferences, transport type, sightseeing preferences,
+        hotel name, booking details or other relevant information.
+
+        Include only information relevant to the current request.
+        Do not invent missing information.
+        """
+    )
+
 class VerificationDecision(BaseModel):
 
     is_valid: bool = Field(

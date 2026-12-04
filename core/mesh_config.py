@@ -12,11 +12,11 @@ load_dotenv()
 #     base_url=os.getenv("MESH_BASE_URL"),
 # # )
 
-model = ChatGoogleGenerativeAI(
-     model="gemini-4-hydrogen",
-     temperature=0
+# model = ChatGoogleGenerativeAI(
+#      model="gemini-4-hydrogen",
+#      temperature=0
 
-       )
+#        )
 model = ChatOpenAI(
     model="openrouter/free",
     temperature=0,

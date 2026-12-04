@@ -33,24 +33,26 @@ ORCHESTRATOR_PROMPT = ChatPromptTemplate.from_messages([
     ("system", ORCHESTRATOR_SYSTEM_PROMPT),
     (
         "human",
-        """USER REQUEST: {query}
+        """LATEST USER REQUEST:
+{query}
 
-AVAILABLE AGENTS: {available_agents}
+RESOLVED USER REQUEST:
+{resolved_query}
 
-PREVIOUS AGENT RESULTS: {agent_results}
+RELEVANT CONVERSATION CONTEXT:
+{context}
 
-VERIFICATION FEEDBACK: {verification_feedback}
+AVAILABLE AGENTS:
+{available_agents}
 
-IMPORTANT:
-Determine whether the user is requesting a new hotel search,
-an actual hotel reservation, transportation or sightseeing.
+VERIFICATION FEEDBACK:
+{verification_feedback}
 
-If the user explicitly requests hotel booking and no booking
-confirmation exists, select hotel_booking.
+Determine which agents are required based on the resolved request
+and relevant conversation context.
 
-Do not treat hotel search results as booking confirmation.
-
-Select only the agents necessary to fulfill the request."""
+Select only agents necessary for the current request.
+Do not select agents for unrelated previous requests."""
     )
 ])
 
@@ -124,3 +126,4 @@ Select only the agents necessary to fulfill the request."""
 #         """
 #     )
 # ])
+# PREVIOUS RESULT: {agent_results}

@@ -19,20 +19,23 @@ def create_worker_node(travel_agents):
             raise ValueError(f"Unknown agent: {agent_name}")
 
         result = await agent.ainvoke({
-            "messages": [
-                {
-                    "role": "user",
-                    "content": f"""
-                    PREVIOUS CONVERSATION:
-                    {context}
-                    ORIGINAL USER QUERY:
-                    {query}
+    "messages": [
+        {
+            "role": "user",
+            "content": f"""
+CURRENT USER REQUEST:
+{query}
 
-                    
-                    """
-                }
-            ]
-        })
+RELEVANT CONVERSATION CONTEXT:
+{context}
+
+Use the context only when it is relevant to the current request.
+Do not ask for information that is already available in the context.
+Do not invent missing information.
+            """
+        }
+    ]
+})
         agent_response = result["messages"][-1].content
 
         print("Agent:", agent_name)
@@ -46,3 +49,17 @@ def create_worker_node(travel_agents):
         }
 
     return worker_node
+
+
+
+# PREVIOUS CONVERSATION CONTEXT:
+#             {context}
+
+#             INSTRUCTIONS:
+#             1. Prioritize the CURRENT USER REQUEST.
+#             2. Previous context is only for resolving missing information.
+#             3. Never use previous destination, dates, occupancy,
+#                or room preferences when the current request
+#                explicitly provides different values.
+#             4. If required information is missing and cannot
+#                safely be reused, ask the user.

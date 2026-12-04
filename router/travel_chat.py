@@ -19,7 +19,7 @@ chatrouter=APIRouter()
 @chatrouter.post("/conversation/",response_model=conversation_response)
 def conversation(current_user:UserModel=Depends(is_authenticated),db:Session=Depends(get_db)):
     conversation = Conversation(
-    user_id=current_user.user_id,
+    user_id=current_user,
     title=None
 )
 
@@ -32,7 +32,7 @@ def conversation(current_user:UserModel=Depends(is_authenticated),db:Session=Dep
 @chatrouter.get("/get_conversation/",response_model=conversation_response)
 def conversation(current_user:UserModel=Depends(is_authenticated),db:Session=Depends(get_db)):
     conversation = db.query(Conversation).filter(
-         Conversation.user_id == current_user.user_id).order_by(
+         Conversation.user_id == current_user).order_by(
               Conversation.conversation_id.desc()).all()
 
     return conversation  
@@ -78,7 +78,11 @@ async def chat(body:create_chat,request:Request,conversation_id:int,current_user
         "configurable": {
             "thread_id": str(conversation_id)
         }
+    
     }
+    state = await graph.aget_state(config)
+    
+    print(state.values)
     try:
         result = await graph.ainvoke(
             initial_state,

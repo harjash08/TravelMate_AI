@@ -1,0 +1,10 @@
+{"question":"Where should I stay in Goa if I want to be walking distance from Baga beach nightlife?","expected_agents":["hotel"]}
+{"question":"I'm travelling to Manali with two kids and my parents, we need a place with a lift and room heater","expected_agents":["hotel"]}
+{"question":"Okay, lock in the Taj one for the 20th","expected_agents":["hotel_booking"]}
+{"question":"Did my payment go through for the Jaipur room?","expected_agents":["hotel_booking"]}
+{"question":"I land at Dabolim at 11pm, how do I reach Palolem safely?","expected_agents":["transport"]}
+{"question":"Kya Ahmedabad se Udaipur ke liye raat ki bus milegi?","expected_agents":["transport"]}
+{"question":"Is it better to take the Vande Bharat or fly from Ahmedabad to Mumbai?","expected_agents":["transport"]}
+{"question":"I have a 6 hour layover in Delhi, what can I see?","expected_agents":["sightseeing"]}
+{"question":"What should I do in Udaipur on a rainy day?","expected_agents":["sightseeing"]}
+{"question":"Goa me 2 din me kya kya dekhne layak hai?","expected_agents":["sightseeing"]}

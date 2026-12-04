@@ -136,12 +136,12 @@ Do not include explanations.
 
 def memory_decision_node(
     state: TravelState
-) -> Literal["text_extraction", "retrieval_node"]:
+) -> Literal["text_extraction", "resolve_conversation"]:
 
     if state["should_store"] == "YES":
         return "text_extraction"
 
-    return "orchestrator"
+    return "resolve_conversation"
 
 
 # ==========================================

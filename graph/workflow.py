@@ -4,6 +4,7 @@ from graph.state import TravelState
 from graph.orchestrator import orchestrator_node
 from graph.conditional_route import dispatch_workers,verification_router
 from graph.worker import create_worker_node
+from graph.resolve_conversation import resolve_conversation
 from graph.generator import generator_node
 from graph.verification import verification_node
 from core.logger import get_logger, track_execution
@@ -30,13 +31,15 @@ def create_travel_graph(travel_agents,store,checkpointer):
 
     builder.add_node("generator", generator_node)
     builder.add_node("verification_node", verification_node)
+    builder.add_node("resolve_conversation",resolve_conversation)
     builder.add_node("orchestrator", orchestrator_node)
     # Starting point
     builder.add_edge(START, "load_memory")
     builder.add_edge("load_memory", "is_memory_required")
-    builder.add_conditional_edges("is_memory_required", memory_decision_node,{"text_extraction":"text_extraction","orchestrator":"orchestrator"})
+    builder.add_conditional_edges("is_memory_required", memory_decision_node,{"text_extraction":"text_extraction","resolve_conversation":"resolve_conversation"})
     builder.add_edge("text_extraction", "save_memory")
-    builder.add_edge("save_memory", "orchestrator")
+    builder.add_edge("save_memory", "resolve_conversation")
+    builder.add_edge("resolve_conversation","orchestrator")
 
     # Orchestrator -> Workers or Generator
     builder.add_conditional_edges(

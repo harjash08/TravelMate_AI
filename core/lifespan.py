@@ -3,7 +3,7 @@ from fastapi import FastAPI
 from langgraph.store.postgres import PostgresStore
 from langgraph.checkpoint.postgres.aio import AsyncPostgresSaver
 from psycopg_pool import AsyncConnectionPool
-
+from graph.registry import create_travel_agents
 from core.settings import settings
 from agents.agent_factory import (
     create_hotel_agent,
@@ -18,16 +18,9 @@ async def lifespan(app: FastAPI):
 
     print("Initializing TravelMate agents...")
 
-    hotel_agent= await create_hotel_agent()
-    transport_agent = await create_transport_agent()
-    sightseeing_agent = await create_sightseeing_agent()
+    
 
-    travel_agents = {
-        "hotel": hotel_agent["hotel_search"],
-        "hotel_booking":hotel_agent["hotel_booking"],
-        "transport": transport_agent,
-        "sightseeing": sightseeing_agent,
-    }
+    travel_agents =await create_travel_agents()
 
     try:
         with PostgresStore.from_conn_string(
