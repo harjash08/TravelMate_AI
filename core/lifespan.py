@@ -5,6 +5,8 @@ from langgraph.checkpoint.postgres.aio import AsyncPostgresSaver
 from psycopg_pool import AsyncConnectionPool
 from graph.registry import create_travel_agents
 from core.settings import settings
+import asyncio
+import sys
 from agents.agent_factory import (
     create_hotel_agent,
     create_transport_agent,
@@ -28,6 +30,15 @@ async def lifespan(app: FastAPI):
         ) as store:
 
             store.setup()
+
+
+
+            print("Python version:", sys.version)
+
+            print(
+                "Event loop:",
+                type(asyncio.get_running_loop()).__name__
+            )
 
             async with AsyncConnectionPool(
                 conninfo=settings.LANGGRAPH_DATABASE_URL,

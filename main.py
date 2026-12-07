@@ -7,6 +7,8 @@ from router.auth import router
 from router.travel_chat import chatrouter
 load_dotenv()
 
+
+
 app = FastAPI(lifespan=lifespan)
 
 

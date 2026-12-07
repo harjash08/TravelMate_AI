@@ -124,13 +124,11 @@ print("API KEY PREFIX:", STAY_API_KEY)
 async def main():
 
     client = MultiServerMCPClient({
-    
-            "fareeagle": {
-                "transport": "http",
-                "url": "https://www.fareeagle.com/mcp",
-            }
-    
-        })
+        "sightseeing": {
+            "transport": "http",
+            "url": "https://mcp.guidalia.com/mcp",
+        }
+    })
 
     # Get available tools
     tools = await client.get_tools()
