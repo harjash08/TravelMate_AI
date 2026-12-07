@@ -140,7 +140,7 @@ pytest-rerunfailures==16.7
 pytest-xdist==3.8.0
 python-dotenv==1.2.4
 python-multipart==0.0.34
-pywin32==312
+pywin32==312; sys_platform == "win32"
 PyYAML==6.0.3
 questionary==2.1.1
 redis==8.1.0
